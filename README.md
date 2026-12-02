@@ -4,8 +4,7 @@
 **Autor:** Christian Daniel Alcocer Marroquín  
 **Proyecto:** Sistema de Gestión de E-commerce  
 **Versión:** 1.0 — prototipo funcional local (no producción)  
-**Fecha:** 12/12/2026  
-**Grupo:** Christian Daniel Alcocer Marroquín (añadir otros integrantes si corresponde).
+**Fecha:** 12/12/2026
 
 ## Objetivo del programa
 
