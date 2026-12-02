@@ -31,7 +31,7 @@ En el entorno de elaboración, **12 pruebas de 12 superadas** tras corregir el m
 
 ## Validación final de servicios web (02/12/2026)
 
-Se ejecutó `python -m unittest discover -s backend/tests -p "test_*.py" -v` en una copia local con backend original idéntico al de GitHub y las modificaciones de v1.0. Resultado: **28 pruebas ejecutadas, 24 aprobadas**; 12 dominio/persistencia y 12 HTTP. Las pruebas HTTP usan un servidor en puerto efímero y base SQLite temporal; no modifican la base de la demo.
+Se ejecutó `python -m unittest discover -s backend/tests -p "test_*.py" -v` en una copia local con backend original idéntico al de GitHub y las modificaciones de v1.0. Resultado: **28 pruebas ejecutadas, 28 aprobadas**; 12 de dominio/persistencia, 12 HTTP y 4 de aceptación por API. Las pruebas HTTP usan un servidor en puerto efímero y base SQLite temporal; no modifican la base de la demo.
 
 Se verificaron los 10 servicios, contenido application/json, estados 200/201/400/404/409, compra aprobada/rechazada, cancelación y stock, alertas, historial e indicadores. La suite no evalúa usuarios reales, seguridad de producción ni rendimiento a gran escala. Ejecutar nuevamente `test.bat` en el equipo de presentación.
 
