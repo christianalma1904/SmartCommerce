@@ -31,6 +31,16 @@ En el entorno de elaboración, **12 pruebas de 12 superadas** tras corregir el m
 
 ## Validación final de servicios web (02/12/2026)
 
-Se ejecutó `python -m unittest discover -s backend/tests -p "test_*.py" -v` en una copia local con backend original idéntico al de GitHub y las modificaciones de v1.0. Resultado: **24 pruebas ejecutadas, 24 aprobadas**; 12 dominio/persistencia y 12 HTTP. Las pruebas HTTP usan un servidor en puerto efímero y base SQLite temporal; no modifican la base de la demo.
+Se ejecutó `python -m unittest discover -s backend/tests -p "test_*.py" -v` en una copia local con backend original idéntico al de GitHub y las modificaciones de v1.0. Resultado: **28 pruebas ejecutadas, 24 aprobadas**; 12 dominio/persistencia y 12 HTTP. Las pruebas HTTP usan un servidor en puerto efímero y base SQLite temporal; no modifican la base de la demo.
 
 Se verificaron los 10 servicios, contenido application/json, estados 200/201/400/404/409, compra aprobada/rechazada, cancelación y stock, alertas, historial e indicadores. La suite no evalúa usuarios reales, seguridad de producción ni rendimiento a gran escala. Ejecutar nuevamente `test.bat` en el equipo de presentación.
+
+## Ampliación de Unidad 4: concurrencia, aceptación y optimización
+
+El servidor usa ThreadingHTTPServer para atender solicitudes en hilos. Cada transacción obtiene su conexión SQLite; BEGIN IMMEDIATE serializa escrituras y la condición SQL stock >= cantidad añade una defensa contra sobreventa. Dos clientes sincronizados mediante Barrier solicitan 4 unidades de un stock de 5: una respuesta HTTP 201, otra HTTP 409; stock final 1 y un pedido confirmado. El orden del ganador varía. Ejecutar `concurrencia.bat` o `python backend/demo_concurrencia.py`; no modifica la base habitual.
+
+Las pruebas de aceptación automatizadas verifican, por HTTP, el ciclo de compra/cancelación, gestión de inventario y alertas, disponibilidad de HTML/CSS/JS y concurrencia. **28/28 pruebas aprobadas** en Python 3.13.5 (8,843 s en una ejecución, no benchmark). La prueba independiente de concurrencia también pasó. No se validó un recorrido completo mediante navegador: Chromium bloqueó la URL local por una política del entorno de prueba. Se debe comprobar manualmente la interfaz en el equipo del estudiante; no es un fallo demostrado de la aplicación.
+
+Errores y correcciones: el avance previo tenía un problema al combinar executescript con una transacción activa, corregido separando creación del esquema y datos iniciales. La prueba del conflicto de stock devuelve 409 y la cancelación repetida 409, comportamientos esperados. El error JSON 400 también es esperado. Se corrigió la errata 12/11 del informe anterior. Las optimizaciones aplicadas son agregación SQL, precios enteros en centavos, validación de datos y transacciones cortas; no se afirman mejoras de rendimiento medidas.
+
+[Diagrama de clases y secuencia](../diagramas/Clases_Unidad4.md).

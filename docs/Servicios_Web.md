@@ -50,6 +50,6 @@ La respuesta completa contiene además los detalles del pedido. El precio se cal
 
 400: JSON mal formado o dato inválido. 404: recurso/ruta inexistente. 409: stock insuficiente o cancelación repetida. 500: error interno inesperado. Se devuelve un objeto con `error` y `mensaje`.
 
-En una base de prueba aislada, las 12 pruebas de dominio y las 12 HTTP pasaron: 24/24. Ejecutar `test.bat` o `python -m unittest discover -s backend/tests -p "test_*.py" -v`.
+En una base de prueba aislada, las 12 pruebas de dominio, 12 HTTP y 4 de aceptación por API pasaron: 28/28. Ejecutar `test.bat` o `python -m unittest discover -s backend/tests -p "test_*.py" -v`.
 
 Referencias: [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html), [Python JSON](https://docs.python.org/3/library/json.html), [Python http.server](https://docs.python.org/3/library/http.server.html).

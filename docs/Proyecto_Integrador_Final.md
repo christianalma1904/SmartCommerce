@@ -36,7 +36,7 @@ Comparación: una lista/diccionario en memoria simplifica el carrito, pero pierd
 
 ## 4. Servicios web y resultados
 
-Ver [contrato API](Servicios_Web.md). Hay 10 operaciones de negocio, 6 GET, 3 POST y 1 PATCH. Se serializan solicitudes y respuestas como JSON. La suite verificó 24/24 pruebas (12 dominio/persistencia + 12 HTTP). Ejemplo controlado: producto 1 con 12 unidades a USD 45,90; compra aprobada de 2 deja 10 unidades y registra USD 91,80 simulados; compra rechazada conserva stock; cancelación lo devuelve una vez; la segunda cancelación da 409. En concurrencia, dos compras de 4 con stock 5 producen una confirmación y un rechazo, dejando 1 unidad. Los datos son ficticios, no ventas ni impacto medido en una empresa.
+Ver [contrato API](Servicios_Web.md). Hay 10 operaciones de negocio, 6 GET, 3 POST y 1 PATCH. Se serializan solicitudes y respuestas como JSON. La suite verificó 28/28 pruebas (12 dominio/persistencia + 12 HTTP + 4 aceptación por API). Ejemplo controlado: producto 1 con 12 unidades a USD 45,90; compra aprobada de 2 deja 10 unidades y registra USD 91,80 simulados; compra rechazada conserva stock; cancelación lo devuelve una vez; la segunda cancelación da 409. En concurrencia, dos compras de 4 con stock 5 producen una confirmación y un rechazo, dejando 1 unidad. Los datos son ficticios, no ventas ni impacto medido en una empresa.
 
 Patrón: las operaciones válidas cambian estado consistentemente y las inválidas no deben hacerlo. La API mantiene respuestas JSON tanto en éxito como en errores de negocio. Esto sustenta la viabilidad técnica del flujo acotado; no prueba seguridad de producción, escalabilidad ni adopción real.
 
@@ -72,7 +72,7 @@ Conclusión reflexiva propuesta para adaptar: el aprendizaje central es que una 
 |---|---:|---|
 | Desarrollo de tema | 7 | Tema delimitado y propósito, escenario 2030 |
 | Análisis de software | 7 | Capas, estructuras, comparación de decisiones y patrones |
-| Resultados | 8 | Pruebas 24/24, casos controlados, inferencia condicionada |
+| Resultados | 8 | Pruebas 28/28, casos controlados, inferencia condicionada |
 | Implicaciones y limitaciones | 8 | Riesgos de adopción, seguridad, alcance e impacto |
 | Toma de decisiones | 2 | Elección razonada de stack, prioridades y postura |
 | Identifica argumento principal | 2 | Tesis, razones, pros y contras |
@@ -85,3 +85,13 @@ La calificación y la toma de decisiones en el aula dependen del desempeño del 
 - Python Software Foundation. `json`, `abc`, `sqlite3`, `http.server`. https://docs.python.org/3/library/
 - OCDE (2025). SME digitalisation for competitiveness: The 2025 OECD D4SME Survey. https://www.oecd.org/en/publications/sme-digitalisation-for-competitiveness_197e3077-en.html
 - OCDE (2026). Empowering SMEs in the age of AI: The 2026 OECD D4SME Survey. https://www.oecd.org/en/publications/empowering-smes-in-the-age-of-ai_bf5a9816-en.html
+
+## Ampliación de Unidad 4: concurrencia, aceptación y optimización
+
+El servidor usa ThreadingHTTPServer para atender solicitudes en hilos. Cada transacción obtiene su conexión SQLite; BEGIN IMMEDIATE serializa escrituras y la condición SQL stock >= cantidad añade una defensa contra sobreventa. Dos clientes sincronizados mediante Barrier solicitan 4 unidades de un stock de 5: una respuesta HTTP 201, otra HTTP 409; stock final 1 y un pedido confirmado. El orden del ganador varía. Ejecutar `concurrencia.bat` o `python backend/demo_concurrencia.py`; no modifica la base habitual.
+
+Las pruebas de aceptación automatizadas verifican, por HTTP, el ciclo de compra/cancelación, gestión de inventario y alertas, disponibilidad de HTML/CSS/JS y concurrencia. **28/28 pruebas aprobadas** en Python 3.13.5 (8,843 s en una ejecución, no benchmark). La prueba independiente de concurrencia también pasó. No se validó un recorrido completo mediante navegador: Chromium bloqueó la URL local por una política del entorno de prueba. Se debe comprobar manualmente la interfaz en el equipo del estudiante; no es un fallo demostrado de la aplicación.
+
+Errores y correcciones: el avance previo tenía un problema al combinar executescript con una transacción activa, corregido separando creación del esquema y datos iniciales. La prueba del conflicto de stock devuelve 409 y la cancelación repetida 409, comportamientos esperados. El error JSON 400 también es esperado. Se corrigió la errata 12/11 del informe anterior. Las optimizaciones aplicadas son agregación SQL, precios enteros en centavos, validación de datos y transacciones cortas; no se afirman mejoras de rendimiento medidas.
+
+[Diagrama de clases y secuencia](../diagramas/Clases_Unidad4.md).

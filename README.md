@@ -92,7 +92,7 @@ SmartCommerce/
 - [Resultados de pruebas](docs/Registro_Pruebas.md).
 - [Diagramas de la planeación inicial](diagramas/Diagramas_SmartCommerce.md).
 
-**Unidad 4:** además de las ocho operaciones anteriores, GET /api/productos/{id} y GET /api/inventario/bajo-stock. Se comprueban las 10 operaciones mediante 12 pruebas HTTP y 12 de dominio/persistencia: 24/24 en ejecución local con base aislada. `test.bat` ejecuta toda la suite. Los servicios nuevos se pueden mostrar en el navegador sin cambiar la interfaz.
+**Unidad 4:** además de las ocho operaciones anteriores, GET /api/productos/{id} y GET /api/inventario/bajo-stock. Se comprueban las 10 operaciones mediante 12 pruebas HTTP, 12 de dominio/persistencia y 4 de aceptación por API: 28/28 en ejecución local con base aislada. `test.bat` ejecuta toda la suite. Los servicios nuevos se pueden mostrar en el navegador sin cambiar la interfaz.
 
 **Limitaciones:** no se implementaron todas las funciones planificadas en U1: autenticación real, perfiles persistentes, CRUD completo, dinero real y logística permanecen fuera del prototipo final de aprendizaje. IA y comercio conectado 2030 son proyección, no implementación. Confirmar los nombres del grupo y grabar el video antes de entregar.
 
@@ -101,3 +101,7 @@ SmartCommerce/
 - [Python — ABC / Abstract Base Classes](https://docs.python.org/3/library/abc.html)
 - [Python — sqlite3](https://docs.python.org/3/library/sqlite3.html)
 - [OWASP Top 10:2025](https://owasp.org/projects/Top-Ten)
+
+## Concurrencia y aceptación (Unidad 4)
+
+Ejecuta `concurrencia.bat`: dos compras HTTP simultáneas de 4 unidades sobre stock 5. Debe resultar un 201, un 409 y stock final 1, en una base aislada. `test.bat` ejecuta las 28 pruebas. Consulta el [diagrama de clases](diagramas/Clases_Unidad4.md) y el informe integrador. La aceptación automatizada es por API; la interfaz debe comprobarse también en tu navegador.

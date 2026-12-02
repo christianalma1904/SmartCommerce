@@ -7,7 +7,7 @@
 3. **Cronograma:** Unidad 1 planeación, Unidad 2 clases y datos, Unidad 3 encapsulación/interfaces/errores, Unidad 4 API y pruebas. Aclara que la asignación por tema es una reconstrucción.
 4. **Arquitectura:** HTML/CSS/JS, Python, SQLite, fetch y JSON. Muestra Producto, Carrito y RepositorioTienda; explica map/filter/reduce.
 5. **API:** enseña tabla de diez servicios. JSON es el formato de intercambio; GET consulta, POST crea o ejecuta una acción, PATCH modifica parcialmente.
-6. **Resultados:** enseña test.bat y 24 pruebas aprobadas; comparación de compra, rechazo, cancelación y concurrencia.
+6. **Resultados:** enseña test.bat y 28 pruebas aprobadas; comparación de compra, rechazo, cancelación y concurrencia.
 7. **Aplicaciones y futuro 2030:** comercio, emprendimientos y patrón de inventario en otras áreas. Explica la visualización: API segura, datos, analítica, supervisión humana. IA es propuesta, no función actual.
 8. **Implicaciones y decisión:** beneficios potenciales vs privacidad, brecha digital, seguridad y capacitación. No desplegar el prototipo; migrar solo cuando existan controles. Cierra con una reflexión personal sobre aprendizaje y dificultades.
 
@@ -30,3 +30,7 @@ Antes de grabar: descargar versión final, extraer, ejecutar run.bat y abrir htt
 Para demostrar solicitudes de escritura, abrir F12 > Red/Network antes de hacer compra, alta, stock y cancelación; seleccionar una petición y mostrar método, estado y Response/Respuesta. Para los errores, consultar /api/productos/9999 (404) y mostrar las pruebas de JSON inválido y stock insuficiente. No usar tarjetas reales.
 
 **Grabación:** OBS, Clipchamp o PowerPoint; video MP4 1080p, audio claro y pantalla legible. Entregar el enlace/archivo según el aula virtual. Revisar que no haya datos personales, tokens ni ventanas ajenas. Los videos aún deben ser grabados por el estudiante.
+
+## Segmento obligatorio de concurrencia (6:30–7:30)
+
+Abre una segunda terminal o ejecuta `concurrencia.bat`. Narra: «Dos clientes se sincronizan y emiten dos solicitudes HTTP reales de cuatro unidades. El stock inicial es cinco. El servidor procesa solicitudes con hilos, pero SQLite serializa las escrituras mediante BEGIN IMMEDIATE. Una compra obtiene 201 y otra 409; queda una unidad. La prueba es aislada y el ganador puede variar». Muestra el JSON y CONCURRENCIA: APROBADA. Cierra con `test.bat` y sus 28 pruebas. Explica que las cuatro de aceptación se ejecutan vía API; demuestra la interfaz manualmente en tu equipo.
