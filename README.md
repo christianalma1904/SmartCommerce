@@ -1,13 +1,19 @@
-# SmartCommerce 🛍️ — Final
+# SmartCommerce 🛍️ — Proyecto integrador final
 
 **UIDE · Ingeniería en Software · Programación orientada a objetos**  
 **Autor:** Christian Daniel Alcocer Marroquín  
 **Proyecto:** Sistema de Gestión de E-commerce  
-**Versión:** 0.2 — prototipo funcional local (no producción)
+**Versión:** 1.0 — prototipo funcional local (no producción)  
+**Fecha:** 02/12/2026  
+**Grupo:** Christian Daniel Alcocer Marroquín (añadir otros integrantes si corresponde).
+
+## Objetivo del programa
+
+Integrar un sistema académico de gestión de e-commerce que permita consultar catálogo, gestionar inventario, registrar pedidos y pagos simulados, y visualizar indicadores mediante servicios HTTP con JSON.
 
 ## ¿Qué se desarrolló?
 
-Este proyecto continúa la planeación de SmartCommerce presentada en la Unidad 1 y agrega un **avance funcional real** con Python orientado a objetos, una interfaz web y una base de datos SQLite persistente.
+Este proyecto continúa la planeación de SmartCommerce presentada en la Unidad 1 y agrega una **versión integradora funcional** con Python orientado a objetos, una interfaz web y una base de datos SQLite persistente.
 
 **Puedes demostrar:** catálogo, filtrado, carrito, pago ficticio aprobado/rechazado, registro de pedidos, descuento de inventario, cancelación con devolución de stock, altas de productos y dashboard de ventas simuladas.
 
@@ -77,6 +83,18 @@ SmartCommerce/
 │   └── Registro_Pruebas.md
 └── diagramas/                    # diagramas de la Unidad 1 (si están presentes)
 ```
+
+## Entrega final · cuatro unidades
+
+- [Informe integrador, cronograma, alcance e impacto social](docs/Proyecto_Integrador_Final.md).
+- [Contrato de los diez servicios web JSON](docs/Servicios_Web.md).
+- [Guiones de exposición y video demostrativo](docs/Guion_Final.md).
+- [Resultados de pruebas](docs/Registro_Pruebas.md).
+- [Diagramas de la planeación inicial](diagramas/Diagramas_SmartCommerce.md).
+
+**Unidad 4:** además de las ocho operaciones anteriores, GET /api/productos/{id} y GET /api/inventario/bajo-stock. Se comprueban las 10 operaciones mediante 12 pruebas HTTP y 12 de dominio/persistencia: 24/24 en ejecución local con base aislada. `test.bat` ejecuta toda la suite. Los servicios nuevos se pueden mostrar en el navegador sin cambiar la interfaz.
+
+**Limitaciones:** no se implementaron todas las funciones planificadas en U1: autenticación real, perfiles persistentes, CRUD completo, dinero real y logística permanecen fuera del prototipo final de aprendizaje. IA y comercio conectado 2030 son proyección, no implementación. Confirmar los nombres del grupo y grabar el video antes de entregar.
 
 ## 📌 Documentación de referencia
 

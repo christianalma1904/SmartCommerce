@@ -1,6 +1,6 @@
 """Casos de uso. Dependen de la INTERFAZ, no de SQLite: facilita las pruebas."""
 from .contratos import RepositorioTienda
-from .errores import ErrorValidacion
+from .errores import ErrorValidacion, NoEncontrado
 from .modelos import Carrito, es_entero
 
 
@@ -12,6 +12,20 @@ class ServicioTienda:
 
     def productos(self) -> list[dict]:
         return self.__repo.listar_productos()
+
+    def detalle_producto(self, identificador) -> dict:
+        if not es_entero(identificador) or identificador < 1:
+            raise ErrorValidacion("Identificador incorrecto.")
+        # Reutiliza el contrato de catálogo sin duplicar lógica de persistencia.
+        for producto in self.productos():
+            if producto["id"] == identificador:
+                return producto
+        raise NoEncontrado("No existe el producto indicado.")
+
+    def stock_bajo(self) -> dict:
+        # El umbral fijo de cinco unidades coincide con el dashboard.
+        productos = self.resumen()["productos_stock_bajo"]
+        return {"umbral": 5, "productos": productos}
 
     def categorias(self) -> list[dict]:
         return self.__repo.listar_categorias()

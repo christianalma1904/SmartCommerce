@@ -17,14 +17,13 @@ from smartcommerce.servicios import ServicioTienda
 RAIZ = Path(__file__).resolve().parent.parent
 FRONTEND = RAIZ / "frontend"
 DATOS = Path(__file__).resolve().parent / "datos_smartcommerce.db"
-SERVICIO = ServicioTienda(RepositorioSQLite(DATOS))
 STATIC = {"/": ("index.html", "text/html; charset=utf-8"),
           "/styles.css": ("styles.css", "text/css; charset=utf-8"),
           "/app.js": ("app.js", "application/javascript; charset=utf-8")}
 
 
 class Manejador(BaseHTTPRequestHandler):
-    server_version = "SmartCommerceAcademico/0.2"
+    server_version = "SmartCommerceAcademico/1.0"
 
     def _json(self, status, obj):
         datos = json.dumps(obj, ensure_ascii=False).encode("utf-8")
@@ -75,13 +74,18 @@ class Manejador(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(contenido)
         elif path == "/api/productos":
-            self._json(200, SERVICIO.productos())
+            self._json(200, self.server.servicio.productos())
+        elif re.fullmatch(r"/api/productos/(\d+)", path):
+            identificador = int(path.rsplit("/", 1)[1])
+            self._json(200, self.server.servicio.detalle_producto(identificador))
+        elif path == "/api/inventario/bajo-stock":
+            self._json(200, self.server.servicio.stock_bajo())
         elif path == "/api/categorias":
-            self._json(200, SERVICIO.categorias())
+            self._json(200, self.server.servicio.categorias())
         elif path == "/api/pedidos":
-            self._json(200, SERVICIO.pedidos())
+            self._json(200, self.server.servicio.pedidos())
         elif path == "/api/indicadores":
-            self._json(200, SERVICIO.resumen())
+            self._json(200, self.server.servicio.resumen())
         else:
             raise NoEncontrado("No existe la ruta solicitada.")
 
@@ -92,18 +96,18 @@ class Manejador(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         datos = self._entrada()
         if path == "/api/pedidos":
-            resultado = SERVICIO.confirmar_compra(
+            resultado = self.server.servicio.confirmar_compra(
                 datos.get("cliente"), datos.get("lineas"), datos.get("pago"))
             self._json(201, resultado)
         elif path == "/api/productos":
-            resultado = SERVICIO.agregar_producto(
+            resultado = self.server.servicio.agregar_producto(
                 datos.get("nombre"), datos.get("categoria_id"),
                 datos.get("precio_centavos"), datos.get("stock"))
             self._json(201, resultado)
         else:
             m = re.fullmatch(r"/api/pedidos/(\d+)/cancelar", path)
             if m:
-                self._json(200, SERVICIO.cancelar(int(m.group(1))))
+                self._json(200, self.server.servicio.cancelar(int(m.group(1))))
             else:
                 raise NoEncontrado("No existe la ruta solicitada.")
 
@@ -116,12 +120,20 @@ class Manejador(BaseHTTPRequestHandler):
         m = re.fullmatch(r"/api/productos/(\d+)/stock", path)
         if not m:
             raise NoEncontrado("No existe la ruta solicitada.")
-        self._json(200, SERVICIO.actualizar_stock(int(m.group(1)), datos.get("cantidad")))
+        self._json(200, self.server.servicio.actualizar_stock(int(m.group(1)), datos.get("cantidad")))
+
+
+def crear_servidor(servicio=None, puerto=8000):
+    """Permite inyectar un repositorio de prueba y usar un puerto libre."""
+    servicio = servicio if servicio is not None else ServicioTienda(RepositorioSQLite(DATOS))
+    servidor = ThreadingHTTPServer(("127.0.0.1", puerto), Manejador)
+    servidor.servicio = servicio
+    return servidor
 
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
-    servidor = ThreadingHTTPServer(("127.0.0.1", 8000), Manejador)
+    servidor = crear_servidor()
     print("SmartCommerce: abre http://127.0.0.1:8000", flush=True)
     print("Para detenerlo: Ctrl+C. Solo para uso local / académico.", flush=True)
     try:
